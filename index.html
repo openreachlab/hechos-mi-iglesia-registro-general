@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registro General | Hechos Mi Iglesia</title>
+
+    <!-- Fuente -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- País + Teléfono -->
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
+
+    <!-- Estilos -->
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <main class="app">
+
+        <!-- ===========================
+             TARJETA PRINCIPAL
+        ============================ -->
+
+        <div class="card">
+
+            <!-- ===========================
+                 HEADER
+            ============================ -->
+
+            <header class="header">
+
+                <img
+                    src="assets/logo.png"
+                    alt="Hechos Mi Iglesia"
+                    class="logo">
+
+                <h1 class="titulo-principal">
+
+                    REGISTRO GENERAL
+
+                </h1>
+
+                <p>
+
+                    Queremos conocerte mejor para acompañarte en tu proceso de
+                    crecimiento espiritual y fortalecer nuestra comunicación contigo
+
+                </p>
+
+            </header>
+
+            <!-- ===========================
+                 PROGRESO
+            ============================ -->
+
+            <section class="progress-section">
+
+                <div class="progress-info">
+
+                    <span id="stepTitle">
+
+                        Bienvenido
+
+                    </span>
+
+                    <span id="stepCounter">
+
+                        Paso 1 de 6
+
+                    </span>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div id="progress"></div>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                     FORMULARIO
+            ====================================== -->
+
+            <div id="alertContainer"></div>
+            <form id="registroForm" novalidate>
+
+                <input
+                    type="hidden"
+                    id="codigoPersona"
+                    name="codigoPersona">
+
+                <input
+                    type="hidden"
+                    id="fechaRegistro"
+                    name="fechaRegistro">
+
+                <!-- =====================================
+                        PAGINA 1
+                ====================================== -->
+
+                <section class="page active"
+                    data-step="1"
+                    data-title="Bienvenido">
+
+                    <div class="page-header">
+
+                        <h2>
+
+                            👋 Bienvenido
+
+                        </h2>
+
+                        <p>
+
+                            Gracias por hacer parte de nuestra familia.
+                            Comencemos con unos datos básicos.
+
+                        </p>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+
+                            ¿A cuál sede asistes?
+
+                        </label>
+
+                        <select id="sede"
+                            name="sede"
+                            data-config="Sede"
+                            required>
+
+                            <option>
+
+                                Cargando...
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- aparece solamente cuando sea necesario -->
+
+                    <div
+                        class="form-group hidden"
+                        id="preguntaCasa">
+
+                        <label>
+
+                            Así como asistes a esta sede,
+                            ¿también asistes a una Casa de Expansión?
+
+                        </label>
+
+                        <div class="radio-group">
+
+                            <label>
+
+                                <input
+                                    type="radio"
+                                    name="asisteCasa"
+                                    value="SI">
+
+                                Sí
+
+                            </label>
+
+                            <label>
+
+                                <input
+                                    type="radio"
+                                    name="asisteCasa"
+                                    value="NO">
+
+                                No
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <!-- listado -->
+
+                    <div
+                        class="form-group hidden"
+                        id="contenedorCasa">
+
+                        <label>
+
+                            Selecciona la Casa de Expansión
+
+                        </label>
+
+                        <select id="casaExpansion"
+                            name="casaExpansion"
+                            data-config="Casa de expansión">
+
+                            <option>
+
+                                Cargando...
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="policy-box">
+
+                        <input
+                            type="checkbox"
+                            id="politica"
+                            name="politica"
+                            required>
+
+                        <label for="politica">
+
+                            He leído y acepto la
+
+                            <a
+                                href="https://drive.google.com/file/d/1OEl2pRVNHxXLvRaZPd4ORM1vlJ45_Eul/view"
+                                target="_blank">
+
+                                Política de Tratamiento de Datos Personales
+
+                            </a>
+
+                        </label>
+
+                    </div>
+
+                </section>
+
+                <!-- =====================================
+                        PAGINA 2
+                ====================================== -->
+
+                <section class="page"
+                    data-step="2"
+                    data-title="Datos personales">
+
+                    <div class="page-header">
+
+                        <h2>
+
+                            👤 Conozcámonos
+
+                        </h2>
+
+                        <p>
+
+                            Cuéntanos un poco sobre ti.
+
+                        </p>
+
+                    </div>
+
+                    <div class="grid-2">
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Primer nombre *
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="primerNombre"
+                                required
+                                autocomplete="given-name">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Segundo nombre
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="segundoNombre">
+
+                        </div>
+
+                    </div>
+
+                    <div class="grid-2">
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Primer apellido *
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="primerApellido"
+                                required
+                                autocomplete="family-name">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Segundo apellido
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="segundoApellido">
+
+                        </div>
+
+                    </div>
+
+                    <div class="grid-2">
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Fecha de nacimiento
+
+                            </label>
+
+                            <input
+                                type="date"
+                                name="fechaNacimiento">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Correo electrónico
+
+                            </label>
+
+                            <input
+                                type="email"
+                                name="correo"
+                                autocomplete="email">
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+
+                            Número de contacto
+
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="telefono"
+                            name="telefono"
+                             autocomplete="tel">
+
+                    </div>
+
+                    <div class="grid-2">
+                        
+                        <div class="form-group">
+
+                            <label>
+
+                                Ciudad
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="ciudad">
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+
+                            Dirección
+
+                        </label>
+
+                        <input
+                            type="text"
+                            name="direccion"
+                            autocomplete="street-address">
+
+                    </div>
+
+                    <div class="grid-2">
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Estado civil
+
+                            </label>
+
+                            <select id="estadoCivil"
+                                name="estadoCivil"
+                                data-config="Estado civil">
+
+                                <option>
+
+                                    Cargando...
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Nivel académico
+
+                            </label>
+
+                            <select
+                                id="nivelAcademico"
+                                    name="nivelAcademico"
+                                    data-config="Nivel Académico">
+
+                                <option>
+
+                                    Cargando...
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="form-group hidden"
+                        id="otroNivelContainer">
+
+                        <label>
+
+                            ¿Cuál?
+
+                        </label>
+
+                        <input
+                            type="text"
+                            name="otroNivel">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+
+                            Ocupación o profesión
+
+                        </label>
+
+                        <input
+                            type="text"
+                            name="ocupacion">
+
+                    </div>
+
+                </section>
+
+                <!-- =====================================
+                        PAGINA 3
+                ====================================== -->
+
+                <section class="page"
+                    data-step="3"
+                    data-title="Formación espiritual">
+
+                    <div class="page-header">
+
+                        <h2>
+
+                            🌱 Formación Espiritual
+
+                        </h2>
+
+                        <p>
+
+                            Cuéntanos en qué etapa de formación te encuentras.
+
+                        </p>
+
+                    </div>
+
+                    <div class="discipulado-table">
+
+                        <!-- Aquí JS agregará automáticamente los discipulados -->
+
+                        <p class="section-help">
+
+                            Selecciona únicamente los discipulados que hayas realizado.
+                            Al marcar uno podrás indicar el estado en el que te encuentras y,
+                            cuando corresponda, el año de graduación.
+
+                        </p>
+
+                        <div id="discipuladosContainer"></div>
+                        
+                        <div id="discipuladosContainer"
+                            data-builder="discipulados">
+
+                        </div>
+
+                    </div>
+
+                    <hr class="section-divider">
+
+                    <div class="form-group">
+
+                        <label>
+
+                            ¿Eres bautizado en agua?
+
+                        </label>
+
+                        <div class="radio-group">
+
+                            <label>
+
+                                <input
+                                    type="radio"
+                                    name="bautizado"
+                                    value="SI">
+
+                                Sí
+
+                            </label>
+
+                            <label>
+
+                                <input
+                                    type="radio"
+                                    name="bautizado"
+                                    value="NO">
+
+                                No
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="form-group hidden"
+                        id="bautizadoHMI">
+
+                        <label>
+
+                            ¿Te bautizaste en Hechos Mi Iglesia?
+
+                        </label>
+
+                        <div class="radio-group">
+
+                            <label>
+
+                                <input
+                                    type="radio"
+                                    name="bautismoHMI"
+                                    value="SI">
+
+                                Sí
+
+                            </label>
+
+                            <label>
+
+                                <input
+                                    type="radio"
+                                    name="bautismoHMI"
+                                    value="NO">
+
+                                No
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- =====================================
+                        PAGINA 4
+                ====================================== -->
+
+                <section class="page"
+                    data-step="4"
+                    data-title="Área de servicio">
+
+                    <div class="page-header">
+
+                        <h2>
+
+                            🤝 Servicio
+
+                        </h2>
+
+                        <p>
+
+                            Queremos conocer cómo sirves dentro de Hechos Mi Iglesia.
+
+                        </p>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+
+                            Ministerio(s) en el que sirves
+
+                        </label>
+
+                        <!-- JS agregará los ministerios -->
+
+                        <div
+                            id="ministeriosContainer"
+                            data-config="Ministerios"
+                            class="checkbox-grid">
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+
+                            Rol dentro de Hechos Mi Iglesia
+
+                        </label>
+
+                        <select id="rol"
+                            name="rol"
+                            required>
+
+                            <option value="">
+
+                                Selecciona una opción
+
+                            </option>
+
+                            <option>
+
+                                Líder de equipo
+
+                            </option>
+
+                            <option>
+
+                                Servidor
+
+                            </option>
+                            
+                            <option>
+
+                                Aún no sirvo en HMI
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </section>
+
+                <!-- =====================================
+                        PAGINA 5
+                ====================================== -->
+
+                <section class="page"
+                    data-step="5"
+                    data-title="Eventos">
+
+                    <div class="page-header">
+
+                        <h2>
+
+                            📅 Eventos
+
+                        </h2>
+
+                        <p>
+
+                            Indícanos en cuáles eventos has participado.
+
+                        </p>
+
+                    </div>
+
+                    <div class="eventos-table">
+
+                        <p class="section-help">
+
+                            Selecciona únicamente los eventos en los que hayas participado.
+                            Al marcar un evento podrás indicar el mes y el año de tu participación
+                            más reciente.
+
+                        </p>
+
+                        <div id="eventosContainer"></div>
+
+                        <!-- JS cargará todos los eventos -->
+
+                        <div id="eventosContainer"
+                              data-builder="eventos">
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- =====================================
+                        PAGINA 6
+                ====================================== -->
+
+                <section class="page"
+                    data-step="6"
+                    data-title="Fotografía">
+
+                    <div class="page-header">
+
+                        <h2>
+
+                            📷 Fotografía
+
+                        </h2>
+
+                        <p>
+
+                            Para mantener un directorio actualizado,
+                            te pedimos subir una fotografía reciente.
+
+                        </p>
+
+                    </div>
+
+                    <div class="photo-guide">
+
+                        <h3>
+
+                            Recomendaciones
+
+                        </h3>
+
+                        <ul>
+
+                            <li>✔ Fondo blanco o claro.</li>
+
+                            <li>✔ Buena iluminación.</li>
+
+                            <li>✔ Mira directamente a la cámara.</li>
+
+                            <li>✔ Fotografía desde el pecho hacia arriba, tipo documento de identidad.</li>
+
+                            <li>✔ Evita filtros.</li>
+
+                            <li>✔ Puedes subir JPG o PNG.</li>
+
+                        </ul>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+
+                            Fotografía
+
+                        </label>
+
+                        <input
+                            type="file"
+                            id="fotografia"
+                            name="fotografia"
+                            accept="image/png,image/jpeg"
+                            data-preview="true"
+                            required>
+
+                        <div class="preview-container hidden" id="previewContainer">
+                            <img
+                                id="previewImagen"
+                                class="preview-imagen"
+                                alt="Vista previa">
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- =====================================
+                        NAVEGACIÓN
+                ====================================== -->
+
+                <div class="navigation">
+
+                    <button
+                        type="button"
+                        id="btnAnterior"
+                        class="btn btn-secondary">
+
+                        ← Anterior
+
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btnSiguiente"
+                        class="btn btn-primary">
+
+                        Siguiente →
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="btnFinalizar"
+                        class="btn btn-primary hidden">
+
+                        Finalizar Registro
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <!-- =====================================
+            PANTALLA DE ÉXITO
+    ====================================== -->
+
+    <section
+        id="pantallaExito"
+        class="pantalla-exito hidden">
+
+        <div class="exito-card">
+
+            <img
+                src="assets/logo2.png"
+                class="logo-exito"
+                alt="Hechos Mi Iglesia">
+
+            <h1>
+
+                ¡Registro completado!
+
+            </h1>
+
+            <p>
+
+                Gracias por actualizar tu información.
+
+                <br><br>
+
+                Tu información ha sido almacenada correctamente.
+
+            </p>
+
+            <div id="codigoFinal"></div>
+
+            <button
+                id="btnNuevoRegistro"
+                class="btn btn-primary">
+
+                Registrar otra persona
+
+            </button>
+
+        </div>
+
+    </section>    
+
+    <!-- =====================================
+            LIBRERÍA TELÉFONO
+    ====================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/data.js"></script>
+
+    <!-- =====================================
+            LÓGICA DEL FORMULARIO
+    ====================================== -->
+    <script src="js/api.js"></script>    
+    <script src="js/utils.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/dynamic.js"></script>
+    <script src="js/builder.js"></script>
+    <script src="js/image.js"></script>
+    <script src="js/submit.js"></script>
+    <script src="js/script.js"></script>
+
+    <div id="loadingOverlay" class="hidden">
+
+        <div class="loader"></div>
+
+        <p>Guardando información...</p>
+
+    </div>
+
+    <div id="modal" class="hidden">
+
+        <div class="modal-content">
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
