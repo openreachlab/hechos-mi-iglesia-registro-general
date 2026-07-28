@@ -17,7 +17,8 @@ async function enviarFormulario(event) {
     if (!validarFormularioCompleto())
         return;
 
-
+    btnFinalizar.disabled = true;
+    btnFinalizar.textContent = "Guardando información...";
 
     try {
 
@@ -41,6 +42,9 @@ async function enviarFormulario(event) {
 
         } else {
 
+            btnFinalizar.disabled = false;
+            btnFinalizar.textContent = "Finalizar Registro";
+
             mostrarAlerta(
                 respuesta.mensaje ||
                 "No fue posible completar el registro.",
@@ -51,7 +55,9 @@ async function enviarFormulario(event) {
 
     } catch (error) {
 
-        console.error("ERROR EN SUBMIT");
+        btnFinalizar.disabled = false;
+        btnFinalizar.textContent = "Finalizar Registro";
+        
         console.error(error);
 
         mostrarLoading(false);
