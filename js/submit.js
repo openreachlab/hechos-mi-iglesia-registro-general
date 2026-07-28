@@ -3,6 +3,7 @@
    ENVÍO DEL FORMULARIO
 ============================================================ */
 
+let enviando = false;
 
 /* ============================================================
    ENVÍO PRINCIPAL
@@ -10,12 +11,14 @@
 
 async function enviarFormulario(event) {
 
-
     event.preventDefault();
 
+    if (enviando) return;
 
     if (!validarFormularioCompleto())
         return;
+
+    enviando = true;
 
     btnFinalizar.disabled = true;
     btnFinalizar.textContent = "Guardando información...";
@@ -54,6 +57,8 @@ async function enviarFormulario(event) {
         }
 
     } catch (error) {
+
+        enviando = false;
 
         btnFinalizar.disabled = false;
         btnFinalizar.textContent = "Finalizar Registro";

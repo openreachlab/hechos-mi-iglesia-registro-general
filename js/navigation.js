@@ -4,6 +4,8 @@
 
 function registrarEventos() {
 
+    console.count("registrarEventos");
+    
     /* ---------------------------
        Navegación
     --------------------------- */
