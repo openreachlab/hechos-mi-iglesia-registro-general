@@ -371,17 +371,6 @@ function validarEventos() {
 
 function validarFotografia() {
 
-    if (!fotografia.files.length) {
-
-        mostrarAlerta(
-            "Debes seleccionar una fotografía.",
-            "warning"
-        );
-
-        return false;
-
-    }
-
     return true;
 
 }

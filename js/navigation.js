@@ -96,6 +96,13 @@ function registrarEventos() {
         manejarFotografia
     );
 
+    document
+        .getElementById("btnEliminarFoto")
+        .addEventListener(
+            "click",
+            eliminarFotografia
+        );
+
     btnNuevoRegistro.addEventListener("click", () => {
 
         location.reload();

@@ -201,6 +201,20 @@ function manejarFotografia() {
 }
 
 /* ============================================================
+   ELIMINAR FOTOGRAFÍA
+============================================================ */
+
+function eliminarFotografia() {
+
+    fotografia.value = "";
+
+    previewImagen.src = "";
+
+    previewContainer.classList.add("hidden");
+
+}
+
+/* ============================================================
    HELPERS
 ============================================================ */
 
