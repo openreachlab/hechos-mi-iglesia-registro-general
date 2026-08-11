@@ -253,10 +253,13 @@ function construirDiscipulados() {
         const requiereAnio =
             nombre === "CEBCO" ||
             nombre === "RHEMA" ||
-            nombre === "RHEMA tercer año";
+            nombre === "RHEMA tercer año" ||
+            nombre === "Curso Prematrimonial";
 
         const opciones = configuracion.etapas
-            .map(etapa => `<option value="${etapa}">${etapa}</option>`)
+            .map(etapa =>
+                `<option value="${etapa}">${etapa}</option>`
+            )
             .join("");
 
         const card = document.createElement("div");
@@ -287,6 +290,8 @@ function construirDiscipulados() {
 
                     <select class="estadoDiscipulado">
 
+                        <option value="">Selecciona</option>
+
                         ${opciones}
 
                     </select>
@@ -299,14 +304,14 @@ function construirDiscipulados() {
                     `
                     <div class="campo campoAnio hidden">
 
-                        <label>Año de graduación</label>
+                        <label class="labelAnio">
+                            Año
+                        </label>
 
                         <input
-                            type="number"
+                            type="text"
                             class="anioGraduacion"
-                            min="1980"
-                            max="${new Date().getFullYear()}"
-                            placeholder="2024">
+                            placeholder="-">
 
                     </div>
                     `
@@ -334,89 +339,28 @@ function construirEventos() {
 
     eventosContainer.innerHTML = "";
 
-    const meses = [
-
-        "Enero",
-        "Febrero",
-        "Marzo",
-        "Abril",
-        "Mayo",
-        "Junio",
-        "Julio",
-        "Agosto",
-        "Septiembre",
-        "Octubre",
-        "Noviembre",
-        "Diciembre"
-
-    ];
-
-    const anioActual = new Date().getFullYear();
-
     configuracion.eventos.forEach(evento => {
 
-        const opcionesMes = meses
-            .map(mes => `<option value="${mes}">${mes}</option>`)
-            .join("");
-
-        let opcionesAnio = "";
-
-        for(let i=anioActual;i>=2010;i--){
-
-            opcionesAnio += `
-                <option value="${i}">
-                    ${i}
-                </option>
-            `;
-
-        }
-
-        const card = document.createElement("div");
+        const card = document.createElement("label");
 
         card.className = "evento-card";
 
         card.innerHTML = `
 
-            <label class="checkbox-item evento-check">
+            <input
+                type="checkbox"
+                class="checkEvento">
 
-                <input
-                    type="checkbox"
-                    class="checkEvento">
+            <span class="evento-titulo">
 
-                <span class="evento-titulo">
+                ${evento}
 
-                    ${evento}
-
-                </span>
-
-            </label>
-
-            <div class="evento-detalles hidden">
-
-                <select class="eventoMes">
-
-                    <option value="">Mes</option>
-
-                    ${opcionesMes}
-
-                </select>
-
-                <select class="eventoAnio">
-
-                    <option value="">Año</option>
-
-                    ${opcionesAnio}
-
-                </select>
-
-            </div>
+            </span>
 
         `;
 
         eventosContainer.appendChild(card);
 
     });
-
-    registrarEventosEventos();
 
 }

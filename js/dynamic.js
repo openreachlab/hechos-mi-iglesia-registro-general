@@ -271,6 +271,9 @@ function registrarEventosDiscipulados() {
             const inputAnio =
                 card.querySelector(".anioGraduacion");
 
+            const labelAnio =
+                card.querySelector(".labelAnio");
+
             check.addEventListener("change", () => {
 
                 if (check.checked) {
@@ -289,6 +292,9 @@ function registrarEventosDiscipulados() {
                     if (campoAnio)
                         campoAnio.classList.add("hidden");
 
+                    if (labelAnio)
+                        labelAnio.textContent = "Año";
+
                 }
 
             });
@@ -305,55 +311,30 @@ function registrarEventosDiscipulados() {
 
                     campoAnio.classList.remove("hidden");
 
-                } else {
+                    if (labelAnio)
+                        labelAnio.textContent =
+                            "Año de graduación";
+
+                }
+
+                else if (estado.value === "En proceso") {
+
+                    campoAnio.classList.remove("hidden");
+
+                    if (labelAnio)
+                        labelAnio.textContent =
+                            "Año en curso";
+
+                }
+
+                else {
 
                     campoAnio.classList.add("hidden");
 
                     inputAnio.value = "";
 
-                }
-
-            });
-
-        });
-
-}
-
-/* ============================================================
-   EVENTOS
-============================================================ */
-
-function registrarEventosEventos() {
-
-    document
-        .querySelectorAll(".evento-card")
-        .forEach(card => {
-
-            const check =
-                card.querySelector(".checkEvento");
-
-            const detalles =
-                card.querySelector(".evento-detalles");
-
-            const mes =
-                card.querySelector(".eventoMes");
-
-            const anio =
-                card.querySelector(".eventoAnio");
-
-            check.addEventListener("change", () => {
-
-                if (check.checked) {
-
-                    detalles.classList.remove("hidden");
-
-                } else {
-
-                    detalles.classList.add("hidden");
-
-                    mes.selectedIndex = 0;
-
-                    anio.selectedIndex = 0;
+                    if (labelAnio)
+                        labelAnio.textContent = "Año";
 
                 }
 

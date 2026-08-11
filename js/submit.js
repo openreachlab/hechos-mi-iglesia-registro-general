@@ -228,15 +228,9 @@ function obtenerEventos() {
                         ? "SI"
                         : "NO",
 
-                mes:
-                    seleccionado
-                        ? card.querySelector(".eventoMes").value
-                        : "",
+                mes: "",
 
-                anio:
-                    seleccionado
-                        ? card.querySelector(".eventoAnio").value
-                        : ""
+                anio: ""
 
             });
 
